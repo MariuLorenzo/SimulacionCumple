@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Paradoja del Cumpleaños — Simulación</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Chart.js desde CDN para el gráfico interactivo -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <span class="badge">Trabajo de Simulación 1 · Lorenzo, Mariela</span>
+      <h1>✨ La Paradoja del Cumpleaños ✨</h1>
+      <p>
+        Este programa te ayudará a visualizar el famoso dilema de probabilidad de
+        <strong>Gachi y Pachi</strong>: ¿cuál es la probabilidad de que al menos dos personas
+        en un grupo de <em>k</em> cumplan años el mismo día?
+      </p>
+    </header>
+
+    <!-- Panel de controles -->
+    <section class="card controls">
+      <div class="control-group">
+        <label for="semilla">Semilla (vacío = aleatoria)</label>
+        <input type="number" id="semilla" placeholder="Ej: 42" />
+      </div>
+
+      <div class="control-group">
+        <label for="k-input">Número de invitados (k): <strong id="k-label">23</strong></label>
+        <input type="range" id="k-range" min="1" max="50" value="23" />
+        <input type="number" id="k-input" min="1" max="50" value="23" />
+      </div>
+
+      <div class="control-group">
+        <label for="n-input">Repeticiones (N)</label>
+        <select id="n-input">
+          <option value="1000" selected>1 000 (original)</option>
+          <option value="5000">5 000</option>
+          <option value="10000">10 000 (más precisión)</option>
+        </select>
+      </div>
+
+      <button id="btn-run" class="btn-primary">🎲 Ejecutar simulación</button>
+    </section>
+
+    <p id="status-msg" class="status-msg"></p>
+
+    <!-- Métricas principales -->
+    <section class="metrics-grid">
+      <article class="card metric">
+        <span class="metric-label">Probabilidad simulada (k=<span class="k-val">23</span>)</span>
+        <strong id="metric-sim" class="metric-value">—</strong>
+      </article>
+      <article class="card metric">
+        <span class="metric-label">Probabilidad teórica (k=<span class="k-val">23</span>)</span>
+        <strong id="metric-teo" class="metric-value">—</strong>
+      </article>
+      <article class="card metric">
+        <span class="metric-label">Diferencia (sim − teo)</span>
+        <strong id="metric-diff" class="metric-value">—</strong>
+      </article>
+    </section>
+
+    <!-- Gráfico -->
+    <section class="card">
+      <h2>📈 Probabilidad de coincidencia de cumpleaños</h2>
+      <div class="chart-wrapper">
+        <canvas id="birthdayChart"></canvas>
+      </div>
+    </section>
+
+    <!-- Muestras y Tabla -->
+    <section class="two-col">
+      <div class="card">
+        <h2>🎲 Ejemplos de simulaciones (primeras 10)</h2>
+        <div id="samples-list" class="samples-list"></div>
+      </div>
+
+      <div class="card">
+        <h2>📊 Tabla de probabilidades (k de 1 a 50)</h2>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Personas (k)</th>
+                <th>Prob. Estimada</th>
+                <th>Prob. Teórica</th>
+              </tr>
+            </thead>
+            <tbody id="prob-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Código Python original -->
+    <section class="card">
+      <details>
+        <summary class="code-summary">🐍 Ver código Python original (SimulacionCumples.ipynb)</summary>
+        <pre><code id="python-source"></code></pre>
+      </details>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
